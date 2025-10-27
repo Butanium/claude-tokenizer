@@ -277,44 +277,89 @@ export const TokenizerInput = () => {
                     />
                 </div>
 
-                {/* Image Input */}
+                {/* Image Input and PDF Input */}
                 <div>
-                    <label className="block text-sm font-medium mb-2">Image Input</label>
-                    <div className="flex items-center gap-4">
-                        <div className="relative">
-                            <input
-                                id="image-input"
-                                type="file"
-                                accept="image/png,image/jpeg,image/webp"
-                                onChange={handleImageSelect}
-                                className="hidden"
-                            />
-                            <Button
-                                type="button"
-                                variant="outline"
-                                onClick={() => document.getElementById('image-input')?.click()}
-                                className="flex items-center gap-2"
-                            >
-                                <Upload size={16} />
-                                Select Image
-                            </Button>
-                        </div>
-                        
-                        {image && (
-                            <div className="flex items-center gap-2">
-                                <ImageIcon size={16} />
-                                <span className="text-sm text-gray-600">{image.name}</span>
-                                <Button
-                                    type="button"
-                                    variant="ghost"
-                                    size="sm"
-                                    onClick={removeImage}
-                                    className="h-6 w-6 p-0"
-                                >
-                                    <X size={12} />
-                                </Button>
+                    <label className="block text-sm font-medium mb-2">Image & PDF Input</label>
+                    <div className="flex gap-2 mb-4 items-start">
+                        {/* Image Input */}
+                        <div>
+                            <div className="flex items-center gap-4">
+                                <div className="relative">
+                                    <input
+                                        id="image-input"
+                                        type="file"
+                                        accept="image/png,image/jpeg,image/webp"
+                                        onChange={handleImageSelect}
+                                        className="hidden"
+                                    />
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        onClick={() => document.getElementById('image-input')?.click()}
+                                        className="flex items-center gap-2"
+                                    >
+                                        <Upload size={16} />
+                                        Select Image
+                                    </Button>
+                                </div>
+                                
+                                {image && (
+                                    <div className="flex items-center gap-2">
+                                        <ImageIcon size={16} />
+                                        <span className="text-sm text-gray-600">{image.name}</span>
+                                        <Button
+                                            type="button"
+                                            variant="ghost"
+                                            size="sm"
+                                            onClick={removeImage}
+                                            className="h-6 w-6 p-0"
+                                        >
+                                            <X size={12} />
+                                        </Button>
+                                    </div>
+                                )}
                             </div>
-                        )}
+                        </div>
+
+                        {/* PDF Input */}
+                        <div>
+                            <div className="flex items-center gap-4">
+                                <div className="relative">
+                                    <input
+                                        id="pdf-input"
+                                        type="file"
+                                        accept="application/pdf"
+                                        onChange={handlePDFSelect}
+                                        className="hidden"
+                                    />
+                                    <Button
+                                        type="button"
+                                        variant="outline"
+                                        onClick={() => document.getElementById('pdf-input')?.click()}
+                                        className="flex items-center gap-2"
+                                    >
+                                        <Upload size={16} />
+                                        Select PDF
+                                    </Button>
+                                </div>
+
+                                {pdf && (
+                                    <div className="flex items-center gap-2">
+                                        <FileText size={16} />
+                                        <span className="text-sm text-gray-600">{pdf.name}</span>
+                                        <Button
+                                            type="button"
+                                            variant="ghost"
+                                            size="sm"
+                                            onClick={removePDF}
+                                            className="h-6 w-6 p-0"
+                                        >
+                                            <X size={12} />
+                                        </Button>
+                                    </div>
+                                )}
+                            </div>
+                        </div>
                     </div>
 
                     {/* Image Preview */}
@@ -327,47 +372,6 @@ export const TokenizerInput = () => {
                             />
                         </div>
                     )}
-                </div>
-
-                {/* PDF Input */}
-                <div>
-                    <label className="block text-sm font-medium mb-2">PDF Input</label>
-                    <div className="flex items-center gap-4">
-                        <div className="relative">
-                            <input
-                                id="pdf-input"
-                                type="file"
-                                accept="application/pdf"
-                                onChange={handlePDFSelect}
-                                className="hidden"
-                            />
-                            <Button
-                                type="button"
-                                variant="outline"
-                                onClick={() => document.getElementById('pdf-input')?.click()}
-                                className="flex items-center gap-2"
-                            >
-                                <Upload size={16} />
-                                Select PDF
-                            </Button>
-                        </div>
-
-                        {pdf && (
-                            <div className="flex items-center gap-2">
-                                <FileText size={16} />
-                                <span className="text-sm text-gray-600">{pdf.name}</span>
-                                <Button
-                                    type="button"
-                                    variant="ghost"
-                                    size="sm"
-                                    onClick={removePDF}
-                                    className="h-6 w-6 p-0"
-                                >
-                                    <X size={12} />
-                                </Button>
-                            </div>
-                        )}
-                    </div>
                 </div>
             </div>
 
